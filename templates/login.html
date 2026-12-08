@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+  <span class="eyebrow">Закрытый доступ</span><h1>Кабинет администратора</h1>
+  <form method="post" class="form">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <label>Логин<input name="username" autocomplete="username" required></label>
+    <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+    <button type="submit">Войти</button>
+  </form>
+</section>
+{% endblock %}

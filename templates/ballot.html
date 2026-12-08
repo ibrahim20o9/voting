@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card hero">
+  <span class="eyebrow">Выборы школьного парламента</span>
+  <h1>Отдайте свой голос</h1>
+  <p class="muted">Укажите ФИО и класс. Директор сможет увидеть, кто за кого проголосовал.</p>
+  {% if not is_open %}<p class="message error">Голосование завершено.</p>{% endif %}
+  <form action="/vote" method="post" class="form">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <label>Имя и фамилия<input name="full_name" autocomplete="name" maxlength="120" required placeholder="Например, Алиев Али"></label>
+    <label>Класс<input name="class_name" maxlength="32" required placeholder="Например, 9А"></label>
+    <fieldset><legend>Выберите одного кандидата</legend>
+      {% for candidate in candidates %}<label class="choice"><input type="radio" name="candidate" value="{{ candidate }}" required><span>{{ candidate }}</span></label>{% endfor %}
+    </fieldset>
+    <p class="notice">Сайт автоматически учитывает IP-адрес и другие технические данные, чтобы не принимать повторные голоса. Вводить их вручную не нужно; подробные записи доступны только директору.</p>
+    <button type="submit" {% if not is_open or not candidates %}disabled{% endif %}>Проголосовать</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="heading-row"><div><span class="eyebrow">Доступ только главному администратору</span><h1>Подробные голоса</h1><p class="muted">Всего принятых голосов: <strong>{{ count }}</strong></p></div><a class="button-link secondary-link" href="{{ url_for('admin_dashboard') }}">К сводке</a></section>
+<section class="card table-card"><h2>Ученик, выбор и IP</h2>
+  {% if votes %}<div class="table-scroll"><table><thead><tr><th>Имя и фамилия</th><th>Класс</th><th>Кандидат</th><th>IP-адрес</th><th>Страна</th><th>Время (UTC)</th></tr></thead><tbody>
+  {% for vote in votes %}<tr><td>{{ vote.full_name }}</td><td>{{ vote.class_name }}</td><td>{{ vote.candidate }}</td><td>{{ vote.ip_address or 'Нет в старых записях' }}</td><td>{{ vote.country_code }}</td><td>{{ vote.created_at.replace('T', ' ') }}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<p class="muted">Пока нет голосов.</p>{% endif %}
+</section>
+{% endblock %}

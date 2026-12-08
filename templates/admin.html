@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="heading-row">
+  <div><span class="eyebrow">Панель управления · {% if role == 'director' %}Главный администратор{% else %}Псевдоадминистратор{% endif %}</span><h1>Голосование</h1><p class="muted">Всего голосов: <strong>{{ count }}</strong> · {% if is_open %}Приём голосов открыт{% else %}Приём голосов закрыт{% endif %}</p></div>
+  <div class="actions">{% if role == 'director' %}<a class="button-link" href="{{ url_for('admin_details') }}">Подробности и IP</a>{% endif %}
+  <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="secondary" type="submit">Выйти</button></form></div>
+</section>
+<section class="summary">
+  {% for candidate in candidates %}<article class="card total"><span class="muted">{{ candidate }}</span><strong>{{ totals.get(candidate, 0) }}</strong><span class="muted">голосов</span></article>{% endfor %}
+</section>
+<section class="admin-grid">
+  <article class="card"><h2>Срок голосования</h2><p class="muted">Время указывается по Душанбе.</p>
+    <form method="post" action="/admin/deadline" class="form compact">
+      <input type="hidden" name="csrf" value="{{ csrf() }}">
+      <label>Дата и время окончания<input type="datetime-local" name="deadline" value="{{ deadline }}"></label>
+      <button type="submit">Сохранить срок</button>
+    </form><p class="small muted">Оставьте поле пустым, чтобы убрать дедлайн и открыть голосование.</p>
+  </article>
+  <article class="card"><h2>Добавить кандидата</h2>
+    <form method="post" action="/admin/candidates" class="form compact">
+      <input type="hidden" name="csrf" value="{{ csrf() }}">
+      <label>Имя кандидата<input name="name" maxlength="100" required placeholder="Имя и фамилия"></label>
+      <button type="submit">Добавить</button>
+    </form>
+  </article>
+</section>
+<section class="card table-card"><h2>Кандидаты</h2><div class="candidate-list">
+  {% for candidate in candidates %}<div class="candidate-row"><span>{{ candidate }}</span><form method="post" action="/admin/candidates/remove" onsubmit="return confirm('Убрать кандидата из списка?')"><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="name" value="{{ candidate }}"><button class="danger" type="submit">Убрать</button></form></div>{% endfor %}
+</div><p class="small muted">Останутся минимум два кандидата. Кандидата, за которого уже есть голос, убрать нельзя.</p></section>
+{% if role == 'pseudo' %}<p class="role-note">В этой роли доступны только сводные результаты и управление кандидатами и сроком. IP и поимённый список голосов доступны только главному администратору.</p>{% endif %}
+{% endblock %}
